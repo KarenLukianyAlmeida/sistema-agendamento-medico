@@ -6,7 +6,7 @@ const doctorsRouter = Router();
 const doctorController = new DoctorController();
 
 // Qualquer utilizador autenticado pode listar os médicos e filtrar por especialidade
-doctorsRouter.get("/", authMiddleware, (req, res) => doctorController.listAll(req, res));
+doctorsRouter.get("/", (req, res) => doctorController.listAll(req, res));
 doctorsRouter.get("/:specialityId", authMiddleware, (req, res) => doctorController.listBySpeciality(req, res));
 
 // Apenas ADMIN pode transformar um User existente num perfil de Doctor oficial (vincular Cédula)

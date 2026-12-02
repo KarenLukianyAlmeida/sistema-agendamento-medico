@@ -28,7 +28,7 @@ export class SpecialityController {
     async listAll(req: Request, res: Response): Promise<void> {
         try {
             const specialities = await spesialityService.listAll();
-            const specialitiesFormated = specialities.map(speciality => ({
+            const specialitiesFormated = specialities.map((speciality: Speciality) => ({
                 name: speciality.name,
                 id: speciality.id
             }));

@@ -1,9 +1,13 @@
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaBetterSQLite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "./generated/prisma";
 
-// O adaptador nesta versão precisa apenas do objeto com o caminho do ficheiro
-const adapter = new PrismaBetterSqlite3({
-  url: "file:./dev.db"
+import path from "path";
+import "dotenv/config";
+
+const dbPath = path.resolve(__dirname, "../prisma/dev.db");
+
+const adapter = new PrismaBetterSQLite3({
+  url: `file:${dbPath}`
 });
 
 // Inicializamos o PrismaClient injetando o adaptador corrigido

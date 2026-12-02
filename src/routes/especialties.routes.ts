@@ -6,7 +6,7 @@ const specialtiesRouter = Router();
 const specialityController = new SpecialityController();
 
 // Qualquer pessoa logada pode listar especialidades para escolher o seu médico
-specialtiesRouter.get('/', authMiddleware, (req, res) => specialityController.listAll(req, res));
+specialtiesRouter.get('/', (req, res) => specialityController.listAll(req, res));
 
 // Apenas ADMIN pode gerir o catálogo de especialidades do hospital
 specialtiesRouter.post('/', authMiddleware, roleMiddleware(["ADMIN"]), (req, res) => specialityController.create(req, res));
